@@ -1,0 +1,35 @@
+name: Report a bug / गड़बड़ी बताएँ
+description: Report an incorrect check, a crash or a download problem.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Never include real data, names, emails, file paths or private files.
+        यह रिपोर्ट सभी देख सकते हैं। केवल काल्पनिक डेटा का उदाहरण दें।
+  - type: input
+    id: environment
+    attributes:
+      label: Version and environment / संस्करण और डिवाइस
+      placeholder: "v1.0.0, Edge on Windows 11 or Node.js 24"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps and settings / समस्या दोहराने के चरण
+      description: Include the separator, ID column and required columns if applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Optional fictional example / काल्पनिक उदाहरण
+      description: A few invented rows help us reproduce the issue. Do not attach a real file.
+      render: text
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual results / क्या होना चाहिए था और क्या हुआ
+    validations:
+      required: true

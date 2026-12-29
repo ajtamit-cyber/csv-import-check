@@ -1,0 +1,34 @@
+name: Share feedback / सुझाव दें
+description: Tell us what helped or what would make a CSV import easier.
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English and Hindi are welcome. This form is public. Please omit real records, personal details and attachments.
+        सुझाव हिंदी में भी लिख सकते हैं। यहाँ निजी डेटा या फ़ाइलें साझा न करें।
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / विषय
+      options:
+        - Open or paste data
+        - Check IDs or required columns
+        - Review and edit rows
+        - Download copies or reports
+        - Hindi translation or accessibility
+        - Command line
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What were you trying to do? / आप क्या करना चाहते थे?
+      description: Describe the task and what worked or got in your way.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What would help? / क्या सुधार करें?
