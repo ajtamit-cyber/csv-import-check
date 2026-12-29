@@ -22,7 +22,7 @@
   </header>
   <main class="wrap">
     <h1 data-t="title">Catch CSV issues before import.</h1>
-    <p class="intro" data-t="intro">Check row lengths, IDs and spreadsheet formatting risks right in your browser.</p>
+    <p class="intro" data-t="intro">Find missing values and duplicate IDs. Review each flagged row and save a corrected copy.</p>
     <div class="work">
       <section class="panel input">
         <div class="line"><h2 data-t="source">Your data</h2><button id="clear" class="link" hidden data-t="clear">Clear</button></div>
@@ -54,12 +54,21 @@
         <label for="key" data-t="key">Unique ID column</label>
         <select id="key" disabled><option value="0" data-t="skip">Skip ID check</option></select>
         <p class="hint" data-t="keyHint">Pick a column to find missing and duplicate IDs.</p>
+        <details id="required" hidden>
+          <summary><span data-t="required">Required columns</span> <span id="requiredCount"></span></summary>
+          <p data-t="requiredHint">Flag blank cells in the columns you select. IDs are already required.</p>
+          <div id="choices"></div>
+        </details>
       </section>
 
       <section class="panel output" aria-labelledby="resultTitle">
         <div class="line">
           <h2 id="resultTitle" data-t="results">Results</h2>
-          <button class="link" id="export" hidden data-t="save">Save JSON report ↓</button>
+          <div id="reports" hidden>
+            <span data-t="report">Report</span>
+            <button id="exportCsv">CSV ↓</button>
+            <button id="export">JSON ↓</button>
+          </div>
         </div>
         <div id="empty">
           <svg viewBox="0 0 240 152" width="216" aria-hidden="true">
@@ -78,14 +87,35 @@
         </div>
         <p role="status" id="status"></p>
         <div id="metrics" hidden></div>
+        <div id="changes" hidden>
+          <div class="line">
+            <strong id="changeCount"></strong>
+            <button class="link" id="undo" data-t="undo">Undo last edit</button>
+            <button class="primary" id="copy" data-t="copy">Save edited copy ↓</button>
+          </div>
+          <p class="hint" data-t="copyHint">This copy includes all your data. Check any remaining issues before import.</p>
+        </div>
         <div id="groups"></div>
-        <p class="hint" id="note" hidden data-t="note">Line numbers refer to the original text file. Reports include up to 50 examples per issue and omit cell values.</p>
+        <p class="hint" id="note" hidden data-t="note">Lines refer to the current copy. Reports include up to 50 examples per issue and omit cell values.</p>
       </section>
     </div>
     <footer>
       <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6 8V6a4 4 0 0 1 8 0v2m-4 4v3"/></svg>
-      <span data-t="privacy">Files stay on this device. Nothing is uploaded or edited.</span>
+      <span data-t="privacy">Your data stays on this device. The original file stays unchanged.</span>
+      <a href="https://github.com/ajtamit-cyber/csv-import-check/issues/new/choose" target="_blank" rel="noopener noreferrer" data-t="feedback">Give feedback on GitHub ↗</a>
     </footer>
   </main>
+  <dialog id="editor" aria-labelledby="editTitle">
+    <h2 id="editTitle"></h2>
+    <p id="editHint"></p>
+    <p id="compare" hidden></p>
+    <div id="fields"></div>
+    <p id="editError" role="alert"></p>
+    <div class="line">
+      <button id="cancel" data-t="cancel">Cancel</button>
+      <button id="apply" class="primary" data-t="apply">Apply and recheck</button>
+    </div>
+  </dialog>
+  <!-- license -->
 </body>
 </html>

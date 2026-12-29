@@ -62,7 +62,35 @@ li+li {border-top:1px solid var(--line)}
 #note {margin-top:20px}
 footer {justify-content:flex-start;margin:20px 0 32px;gap:7px}
 footer svg {flex:none}
+.panel {min-width:0}
+footer {flex-wrap:wrap}
+footer a {color:var(--green);margin-left:auto;text-underline-offset:3px}
+#reports {display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+#reports button,.edit {color:var(--green);font-size:13px;padding:4px 10px}
+li {display:flex;justify-content:space-between;align-items:center;gap:10px}
+.edit {flex:none}
+#choices {max-height:210px;overflow:auto}
+#choices label {display:flex;align-items:center;gap:8px;margin:0;padding:6px 2px;font-weight:400;overflow-wrap:anywhere}
+#choices input {flex:none;width:17px;height:17px;accent-color:var(--green)}
+#required {border-bottom:none;padding-bottom:0}
+#requiredCount {font-weight:400;color:var(--green)}
+#changes,#compare {background:#edf7f2;padding:12px 15px;border-radius:10px;margin:14px 0;font-size:14px;overflow-wrap:anywhere}
+.primary {background:var(--green);color:white;border-color:var(--green)}
+.primary:hover {background:#094b3e}
+button:disabled {opacity:.55;cursor:default}
+dialog {width:min(540px,94%);max-height:90vh;border:1px solid var(--line);border-radius:16px;padding:24px;color:var(--ink)}
+dialog::backdrop {background:#0d2c2980}
+dialog p {font-size:14px;margin:8px 0}
+dialog label {margin-top:12px;overflow-wrap:anywhere}
+dialog textarea {font-family:inherit;resize:vertical}
+dialog .line {margin-top:18px}
+#fields {overflow:auto;max-height:46vh;padding:0 6px 6px}
+#fields .highlight {color:var(--green)}
+.highlight textarea {border-color:var(--green);background:#f4faf6}
+#editError {color:#a43f29}
+#compare {white-space:pre-wrap;max-height:100px;overflow:auto}
 @media(max-width:800px) {
+  footer a {margin-left:0}
   .work {grid-template-columns:1fr;gap:16px}
   .panel {padding:20px}
   .bar {min-height:60px}
