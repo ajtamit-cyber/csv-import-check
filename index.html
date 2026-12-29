@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>CSV Import Check</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23126452'/%3E%3Cpath d='M7 9h18M7 15h8M7 21h5M18 21l3 3 6-8' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="check.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar wrap">
+      <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <rect width="34" height="34" rx="9" fill="#126452"/>
+        <path d="M8 10h18M8 16h8M8 22h5M19 22l3 3 6-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg> CSV Import Check</div>
+      <button id="language" lang="hi">हिंदी</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1 data-t="title">Catch CSV issues before import.</h1>
+    <p class="intro" data-t="intro">Check row lengths, IDs and spreadsheet formatting risks right in your browser.</p>
+    <div class="work">
+      <section class="panel input">
+        <div class="line"><h2 data-t="source">Your data</h2><button id="clear" class="link" hidden data-t="clear">Clear</button></div>
+        <button id="drop">
+          <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 16V3m-5 5 5-5 5 5M4 14v4a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-4"/>
+          </svg>
+          <strong id="filename" data-t="drop">Choose a file or drop it here</strong>
+          <span data-t="sizeHint">CSV or TSV · UTF-8 · Up to 5 MiB</span>
+        </button>
+        <input type="file" hidden id="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values">
+        <div class="line actions">
+          <button class="link" id="togglePaste" aria-expanded="false" aria-controls="pasteBox" data-t="paste">Paste data</button>
+          <button class="link" id="example" data-t="example">Try an example</button>
+        </div>
+        <div id="pasteBox" hidden>
+          <label for="paste" data-t="pasteLabel">Paste a table including column names</label>
+          <textarea id="paste" rows="5" spellcheck="false" autocomplete="off" placeholder="id,name&#10;1,Anita"></textarea>
+          <button id="run" data-t="run">Check pasted data</button>
+        </div>
+        <label for="delimiter" data-t="delimiter">Separator</label>
+        <select id="delimiter">
+          <option value="auto" data-t="auto">Detect automatically</option>
+          <option value="comma" data-t="comma">Comma (,)</option>
+          <option value="semicolon" data-t="semicolon">Semicolon (&#59;)</option>
+          <option value="tab" data-t="tab">Tab</option>
+          <option value="pipe" data-t="pipe">Pipe (|)</option>
+        </select>
+        <label for="key" data-t="key">Unique ID column</label>
+        <select id="key" disabled><option value="0" data-t="skip">Skip ID check</option></select>
+        <p class="hint" data-t="keyHint">Pick a column to find missing and duplicate IDs.</p>
+      </section>
+
+      <section class="panel output" aria-labelledby="resultTitle">
+        <div class="line">
+          <h2 id="resultTitle" data-t="results">Results</h2>
+          <button class="link" id="export" hidden data-t="save">Save JSON report ↓</button>
+        </div>
+        <div id="empty">
+          <svg viewBox="0 0 240 152" width="216" aria-hidden="true">
+            <rect x="18" y="10" width="204" height="130" rx="65" fill="#edf6ef"/>
+            <g fill="#fff" stroke="#9bbdaf" stroke-width="1.6">
+              <rect x="48" y="28" width="142" height="94" rx="8"/>
+              <path fill="#c7e5d9" d="M48 52V36a8 8 0 0 1 8-8h126a8 8 0 0 1 8 8v16Z"/>
+              <path d="M48 75h142M48 98h142M86 28v94m59-94v94"/>
+            </g>
+            <path d="M60 40h14m23 0h34m26 0h18M60 64h9m29 0h18M60 86h9m29 0h30m-68 24h9m29 0h24" fill="none" stroke="#679b89" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="181" cy="104" r="27" fill="#126452" stroke="#fff" stroke-width="4"/>
+            <path d="m170 104 7 7 15-16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3 data-t="emptyTitle">Ready for your first check</h3>
+          <p data-t="emptyHint">Open a file or try the example to see which lines need attention.</p>
+        </div>
+        <p role="status" id="status"></p>
+        <div id="metrics" hidden></div>
+        <div id="groups"></div>
+        <p class="hint" id="note" hidden data-t="note">Line numbers refer to the original text file. Reports include up to 50 examples per issue and omit cell values.</p>
+      </section>
+    </div>
+    <footer>
+      <svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6 8V6a4 4 0 0 1 8 0v2m-4 4v3"/></svg>
+      <span data-t="privacy">Files stay on this device. Nothing is uploaded or edited.</span>
+    </footer>
+  </main>
+</body>
+</html>

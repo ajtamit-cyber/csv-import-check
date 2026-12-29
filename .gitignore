@@ -1,0 +1,11 @@
+# Local input and output
+*.csv
+!example.csv
+*.tsv
+*.xlsx
+*.xls
+*.json
+.env*
+node_modules/
+.DS_Store
+Thumbs.db
