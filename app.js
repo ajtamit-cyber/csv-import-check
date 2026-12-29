@@ -13,6 +13,7 @@ E-710,Paper clips,250,5027
 
 const hi = {
   title: 'इम्पोर्ट से पहले CSV जाँचें।',
+  tryDemo: 'नमूना CSV आज़माएँ', share: 'अपना सुझाव दें ↗',
   intro: 'खाली सेल और डुप्लिकेट ID खोजें। गड़बड़ी वाली पंक्ति सुधारें और नई कॉपी सेव करें।',
   source: 'आपका डेटा', clear: 'साफ़ करें', drop: 'फ़ाइल चुनें या यहाँ छोड़ें',
   sizeHint: 'CSV या TSV · UTF-8 · अधिकतम 5 MiB', paste: 'डेटा पेस्ट करें',
@@ -116,6 +117,7 @@ $('required').ontoggle = renderChoices;
 
 function draw() {
   const key = Number($('key').value);
+  $('guide').hidden = true;
   $('empty').hidden = Boolean(source);
   $('clear').hidden = !source && !$('paste').value;
   $('filename').textContent = source?.name || (source?.pasted ? t('Pasted data', 'पेस्ट किया डेटा') : label('drop'));
@@ -147,6 +149,17 @@ function draw() {
     return;
   }
   report = result.report;
+  if (source.sample) {
+    const demo = key === 1 && report.delimiter === 'comma';
+    const duplicate = report.groups.some(group => group.code === 'sameKey');
+    $('guide').hidden = false;
+    $('guideTitle').textContent = demo && !duplicate && editCount
+      ? t('No duplicate IDs detected', 'अब कोई डुप्लिकेट ID नहीं मिली')
+      : t('Practice with seven sample rows', 'सात पंक्तियों वाले नमूने पर अभ्यास करें');
+    $('guideText').textContent = demo && duplicate && !editCount
+      ? t('Review line 4, change A-102 to A-123, then apply and recheck.', 'लाइन 4 पर देखें दबाएँ। A-102 को A-123 में बदलकर फिर जाँचें।')
+      : t('Which step was confusing? Leave a public comment using only the sample.', 'कौन-सा कदम मुश्किल लगा? सार्वजनिक टिप्पणी में केवल नमूने की जानकारी दें।');
+  }
   $('copy').disabled = false;
   headers = result.headers;
   headers.forEach((name, i) => {
@@ -249,10 +262,14 @@ $('run').onclick = () => {
   $('paste').value = text;
   $('togglePaste').focus();
 };
-$('example').onclick = () => {
+function startDemo() {
   reset({name: 'example.csv', text: example, sample:true});
   $('key').value = '1';
   draw();
+}
+$('example').onclick = $('demoStart').onclick = () => {
+  startDemo();
+  $('guide').scrollIntoView({block:'nearest'});
 };
 $('clear').onclick = () => { reset(null); $('drop').focus(); };
 $('key').onchange = draw;
@@ -359,3 +376,6 @@ $('copy').onclick = () => {
   download(tab ? 'edited-copy.tsv' : 'edited-copy.csv', tab ? 'text/tab-separated-values' : 'text/csv', source.text);
 };
 reset(null);
+// Deep links can only open the built-in sample on initial load.
+if (location.hash === '#demo-hi') $('language').click();
+if (location.hash === '#demo' || location.hash === '#demo-hi') startDemo();

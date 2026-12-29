@@ -2,7 +2,13 @@
 
 [![Checks](https://github.com/ajtamit-cyber/csv-import-check/actions/workflows/test.yml/badge.svg)](https://github.com/ajtamit-cyber/csv-import-check/actions/workflows/test.yml)
 
-Check CSV and TSV files for missing values, duplicate IDs and shifted columns before spreadsheet import. Review flagged rows in English or Hindi and download an edited copy. The checks run locally without an account or a connection.
+**[Open the CSV checker](https://ajtamit-cyber.github.io/csv-import-check/)** · **[Try the sample](https://ajtamit-cyber.github.io/csv-import-check/#demo)** · **[हिंदी में आज़माएँ](https://ajtamit-cyber.github.io/csv-import-check/#demo-hi)**
+
+Find missing values, duplicate IDs and shifted columns before importing a CSV or TSV file. Review flagged rows and save an edited copy. Your data stays in the browser. No account is required to use the tool.
+
+[![CSV Import Check sample with repeated ID A-102 on lines 2 and 4](preview.png)](https://ajtamit-cyber.github.io/csv-import-check/#demo)
+
+**Can you fix line 4?** In the [seven-row example](https://ajtamit-cyber.github.io/csv-import-check/#demo), change the repeated ID to `A-123` and run the check again. [Tell us where you got stuck](https://github.com/ajtamit-cyber/csv-import-check/issues/1). English and Hindi feedback are both welcome. Use fictional examples in public comments.
 
 **[Download the offline app](https://github.com/ajtamit-cyber/csv-import-check/releases/latest/download/csv-import-check.html)** · [हिंदी में निर्देश](#hindi) · [All releases](https://github.com/ajtamit-cyber/csv-import-check/releases) · [Report a bug or give feedback](https://github.com/ajtamit-cyber/csv-import-check/issues/new/choose)
 
@@ -39,6 +45,8 @@ The included [sample](example.csv) has seven data rows. It produces the followin
 
 <a id="hindi"></a>
 ## हिंदी में निर्देश
+
+[बिना डाउनलोड किए नमूना खोलें](https://ajtamit-cyber.github.io/csv-import-check/#demo-hi) और [बताएँ कि कौन-सा कदम मुश्किल लगा](https://github.com/ajtamit-cyber/csv-import-check/issues/1)। फ़ाइल आपके ब्राउज़र में रहती है। सार्वजनिक टिप्पणी में असली डेटा न दें।
 
 [ऑफ़लाइन ऐप डाउनलोड करें](https://github.com/ajtamit-cyber/csv-import-check/releases/latest/download/csv-import-check.html)। ब्राउज़र में `csv-import-check.html` खोलें और ऊपर **हिंदी** चुनें। **उदाहरण देखें** से शुरुआत करें।
 
